@@ -1,0 +1,368 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>plenger · private</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0e1217;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #e5e9f0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .private-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .private-bg span {
+            position: absolute;
+            font-weight: 900;
+            color: rgba(200, 0, 0, 0.2);
+            text-transform: uppercase;
+            white-space: nowrap;
+            user-select: none;
+            animation: float 20s infinite alternate ease-in-out;
+            will-change: transform, opacity;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(3vw, 3vh) rotate(10deg); }
+        }
+
+        .card {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(30, 36, 43, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 2.5rem;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 25px 50px -12px #000000cc;
+            border: 1px solid #2f3740;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .private-stamp {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: 0.3rem;
+            color: rgba(180, 40, 40, 0.25);
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            transform: rotate(15deg);
+            pointer-events: none;
+            white-space: nowrap;
+            text-transform: uppercase;
+            border: 3px solid rgba(180,40,40,0.3);
+            padding: 0.2rem 1rem;
+            border-radius: 50px;
+            z-index: 0;
+        }
+
+        h1 {
+            font-weight: 700;
+            font-size: 3.5rem;
+            color: #d44;
+            margin-bottom: 0.2rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 0 10px rgba(200,0,0,0.3);
+        }
+
+        .sub {
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: #b0c0d0;
+            letter-spacing: 4px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid #2f3740;
+            padding-bottom: 1rem;
+        }
+
+        /* Konten awal (pilih plenger) */
+        #initialContent {
+            display: block;
+        }
+
+        /* Konten password (tersembunyi awal) */
+        #passwordContent {
+            display: none;
+        }
+
+        .plenger-grid {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .plenger-btn {
+            background: #2a313b;
+            border: 1px solid #3a4450;
+            border-radius: 3rem;
+            padding: 0.9rem 2rem;
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #dde2ea;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            min-width: 120px;
+            text-transform: capitalize;
+            z-index: 2;
+            position: relative;
+        }
+
+        .plenger-btn:hover {
+            background: #333d48;
+            border-color: #5f6f80;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px -8px black;
+        }
+
+        .plenger-btn:active {
+            transform: translateY(1px);
+        }
+
+        .secret-message {
+            background: rgba(26, 32, 39, 0.8);
+            backdrop-filter: blur(4px);
+            border-left: 4px solid #b44;
+            padding: 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.95rem;
+            color: #b9c7d9;
+            margin: 2rem 0 0.5rem;
+            font-style: italic;
+            box-shadow: inset 0 2px 5px #00000040;
+            position: relative;
+            z-index: 1;
+        }
+
+        .secret-message p {
+            line-height: 1.5;
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            color: #6f829c;
+            margin-top: 1rem;
+        }
+
+        /* Form password */
+        .password-title {
+            font-size: 2rem;
+            color: #d44;
+            margin-bottom: 1rem;
+        }
+
+        .karakter-info {
+            background: #2a313b;
+            padding: 0.8rem;
+            border-radius: 3rem;
+            margin-bottom: 2rem;
+            color: #b0c0d0;
+            text-transform: capitalize;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: #262e38;
+            border: 1px solid #3f4b58;
+            border-radius: 3rem;
+            font-size: 1rem;
+            color: #e5ecf5;
+            margin-bottom: 1rem;
+            outline: none;
+        }
+
+        .password-input:focus {
+            border-color: #b44;
+            box-shadow: 0 0 0 3px rgba(180, 68, 68, 0.3);
+        }
+
+        .btn-done {
+            background: #3f4f62;
+            border: none;
+            border-radius: 3rem;
+            padding: 0.9rem 2rem;
+            color: white;
+            font-weight: 520;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+            border: 1px solid #55697f;
+            width: 100%;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn-done:hover {
+            background: #4d6077;
+        }
+
+        .error-message {
+            color: #d44;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            min-height: 1.5rem;
+            text-align: center;
+        }
+
+        .back-link {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #6f829c;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .back-link:hover {
+            color: #a0b8cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="private-bg" id="privateBg"></div>
+
+    <div class="card">
+        <div class="private-stamp">WEBSITE PRIVATE</div>
+
+        <!-- Konten awal: pilih plenger -->
+        <div id="initialContent">
+            <h1>lu siapa?</h1>
+            <div class="sub">trio plenger</div>
+
+            <div class="plenger-grid">
+                <div class="plenger-btn" data-karakter="riruk">Riruk</div>
+                <div class="plenger-btn" data-karakter="bima">Bima</div>
+                <div class="plenger-btn" data-karakter="pari">Pari</div>
+            </div>
+
+            <div class="secret-message">
+                <p>web ini private hanya 3 orang yang dapat akses, dan vip tidak ada yang tau/langkah bahkan pemerintah pun tidak memiliki akses nya</p>
+            </div>
+            <div class="footer-note">— klik salah satu untuk masuk —</div>
+        </div>
+
+        <!-- Konten password (muncul setelah pilih plenger) -->
+        <div id="passwordContent">
+            <div class="password-title">🔑 masukan password</div>
+            <div class="karakter-info" id="selectedKarakterDisplay"></div>
+            <input type="password" class="password-input" id="passwordInput" placeholder="ketik password" autocomplete="off">
+            <button class="btn-done" id="doneBtn">done</button>
+            <div class="error-message" id="passwordError"></div>
+            <div class="back-link" id="backBtn">← pilih plenger lagi</div>
+        </div>
+    </div>
+
+    <script>
+        // Background generator (70 elemen, stabil)
+        const bg = document.getElementById('privateBg');
+        const jumlah = 70;
+        for (let i = 0; i < jumlah; i++) {
+            const span = document.createElement('span');
+            span.textContent = 'WEBSITE PRIVATE';
+            const size = Math.random() * 6 + 1; // 1-7rem
+            span.style.fontSize = size + 'rem';
+            span.style.top = Math.random() * 100 + '%';
+            span.style.left = Math.random() * 100 + '%';
+            const rotate = Math.random() * 360;
+            span.style.transform = `rotate(${rotate}deg)`;
+            const opacity = Math.random() * 0.15 + 0.05;
+            span.style.color = `rgba(200, 0, 0, ${opacity})`;
+            const duration = Math.random() * 15 + 10; // 10-25s
+            span.style.animation = `float ${duration}s infinite alternate ease-in-out`;
+            span.style.animationDelay = (Math.random() * 5) + 's';
+            bg.appendChild(span);
+        }
+
+        // Elemen DOM
+        const initialContent = document.getElementById('initialContent');
+        const passwordContent = document.getElementById('passwordContent');
+        const karakterDisplay = document.getElementById('selectedKarakterDisplay');
+        const passwordInput = document.getElementById('passwordInput');
+        const passwordError = document.getElementById('passwordError');
+        const doneBtn = document.getElementById('doneBtn');
+        const backBtn = document.getElementById('backBtn');
+
+        let selectedKarakter = ''; // untuk menyimpan sementara
+
+        // Event listener untuk tombol plenger
+        document.querySelectorAll('.plenger-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedKarakter = btn.dataset.karakter;
+                karakterDisplay.innerText = `plenger: ${selectedKarakter}`;
+                // Tampilkan form password, sembunyikan konten awal
+                initialContent.style.display = 'none';
+                passwordContent.style.display = 'block';
+                passwordInput.value = '';
+                passwordError.innerText = '';
+                passwordInput.focus();
+            });
+        });
+
+        // Tombol back (kembali pilih plenger)
+        backBtn.addEventListener('click', () => {
+            initialContent.style.display = 'block';
+            passwordContent.style.display = 'none';
+            selectedKarakter = '';
+        });
+
+        // Tombol done / verifikasi password
+        doneBtn.addEventListener('click', () => {
+            const input = passwordInput.value;
+            const correct = "riruk baik bener";
+            if (input === correct) {
+                // Simpan karakter dan lanjut ke chat
+                localStorage.setItem('selectedKarakter', selectedKarakter);
+                window.location.href = 'chat.html';
+            } else {
+                passwordError.innerText = 'pasword salah dongo';
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        });
+
+        // Enter key pada input
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                doneBtn.click();
+            }
+        });
+
+        // Jika langsung masuk ke index tanpa karakter, sembunyikan password
+        // Sudah diatur default display.
+    </script>
+</body>
+</html>
